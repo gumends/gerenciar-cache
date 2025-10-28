@@ -3,9 +3,9 @@ import { NextResponse } from "next/server";
 
 function getRedisInstance(host?: string, port?: string) {
   return new Redis({
-    host: host || process.env.HOST,
-    port: port ? parseInt(port) : 6379,
-    password: process.env.REDIS_PASSWORD,
+    host: host,
+    port: port ? parseInt(port) : 0,
+    password: "Auth",
   });
 }
 
